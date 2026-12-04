@@ -1,21 +1,23 @@
-set.seed(3)   # 
+library(astsa)  
+
+set.seed(3)
 num=500
 noiseSD=1
 t = 1:num
 w = 2*pi/25
 d = 2*pi/150
- x1 =  sqrt(2)* cos(w*t) + rnorm(num,0,noiseSD)     # scaled so x1 and x2 have similar RMS
- x2 = 2*cos(w*(t+500))*cos(d*(t+500)) + rnorm(num,0,noiseSD)
- mean(x1); sd(x1); mean(x2); sd(x2)
- x = c(x1,x2)
+x1 =  sqrt(2)* cos(w*t) + rnorm(num,0,noiseSD)     # scaled so x1 and x2 have similar RMS
+x2 = 2*cos(w*(t+500))*cos(d*(t+500)) + rnorm(num,0,noiseSD)
+mean(x1); sd(x1); mean(x2); sd(x2)
+x = c(x1,x2)
 
 
 
 
 ############################################################
-# data  and periodgram plots
+# data  and periodggram plots
 layout(matrix(c(1,2,1,3,1,4),2))
-tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE , cex.axis=1.1,cex.lab=1.3,mgpp=c(-.1,0,0))
+tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE, cex.axis=1.1, cex.lab=1.3, mgpp=c(-.1,0,0))
 axis(1, seq(100,1000,by=200), cex.axis=1.1); box(col='white', lwd=2)
 abline(v=500.5, lty=2, col=8)
 text(200, -4.25, "Regime 1",  cex = 1.05)
@@ -42,18 +44,21 @@ fitap
 # $segment_AR_orders
 # [1] 12
 
-##  to plot the spectral Estimated
+##  to plot the estimated spec
 spec.ar(x, order=12)
- # make nicer if used
 
 ### note spec.ic (with order=10% of the data)
 spec.ic(x)
 # finds order=15
-spec.ic(x, order=12, log='y') # restricting to autoparm looks the same
+spec.ic(x, order=12, log='y') # look the same as autoparm 
 
 
 #############################################
 #  BayesSpec  
+#   this is archived ... I downloaded it from 
+#   https://cran.r-project.org/src/contrib/Archive/BayesSpec/
+#   and then in R, you can use "Install packages from local  file ..."
+#   under the Packages tab
 #####################################
 fit = BayesSpec::adaptspec(nloop = 80, nwarmup = 20, nexp_max = 5, x =x)
 str(fit)
@@ -89,15 +94,11 @@ spec_high  <- apply(spec_draws, c(1, 2), quantile, probs = 0.975)
 fit2 <- BayesSpec::adaptspec(nloop = 2000, nwarmup = 500, nexp_max = 5, x = x)
 idx2 <- (fit2$nwarmup + 2):(fit2$nloop + 1)
 table(fit2$nexp_curr[idx2]) / length(idx2)
-#1 
-# 1 
-
-
 
 # ==============================================================================
-#  1D Spectral Density Curve at a Specific Time Point (with 95% CI)
+# Spectral Density Curve at a Specific Time Point (with 95% CI)
+#  but the picture is not in the paper
 # ==============================================================================
-
 
 t_slice <- 500  # Choose any time point from 1 to 1000 (if stationary, all t are identical)
 
@@ -122,7 +123,7 @@ legend("topright",
        bty    = "n")
 
 
-
+#########################################################
 ######### for fun - let's try PELT ##################
 library(changepoint)
 
@@ -131,6 +132,7 @@ fit_raw <- cpt.meanvar(x, method = "PELT", penalty = "MBIC")
 cpts(fit_raw)
 # finds no changepoint - obvious 
 
+######################################################
 #####################################################################
 ###  autoSpec 
 autoSpec(x)
@@ -238,11 +240,11 @@ autoSpecDP(x)
 # $elapsed.sec
 # [1] 126.7818
 
-###################################################
-# strucchange
-###################################################
 
-# x from your code: x = c(x1, x2), true break after observation 500
+
+###################################################
+# Finally,  strucchange
+###################################################
 
 library(strucchange)
 

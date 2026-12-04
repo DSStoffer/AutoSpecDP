@@ -1,3 +1,5 @@
+library(astsa)
+
 # Function to get AR(2) coefficients from root modulus r (> 1) and argument theta (radians)
 ar2_from_polar <- function(r, theta) {
   stopifnot(r > 1, theta > 0, theta < pi)
@@ -119,14 +121,6 @@ autoSpec(x)
 
 #####################################################################
 ############# figure
-
-
-# Layout
-# 
-# Top: the series with the true break marked, as in Figure 1.
-# Bottom left: the two true spectra on one panel, zoomed to about 0.08 to 0.18 cycles. On the full range the shift is invisible.
-# Bottom right: the two spec.ar fits, solid, with the true spectra as thin dashed lines in matching colors, on the same zoomed axis.
-
 
 layout(matrix(c(1,2,1,3),2), heights = c(4, 3))
 # [1]
