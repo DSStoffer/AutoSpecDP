@@ -70,7 +70,7 @@ bp = breakpoints(y ~ X)     # defaults: h = 0.15, breaks = NULL
 summary(bp)                 # RSS and BIC for 0, 1, 2, ... breaks
 bp                          # the breaks chosen by BIC
 
-#note p=2
+# note p=2
 
 #          Optimal (m+1)-segment partition: 
 # 
@@ -125,7 +125,6 @@ autoSpec(x)
 layout(matrix(c(1,2,1,3),2), heights = c(4, 3))
 # [1]
 tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE , cex.axis=1.1,cex.lab=1.3,mgpp=c(-.1,0,0))
-#lines(501:1000, x[501:1000], col = 2, lwd=1.5)
 axis(1, seq(100,1000,by=200), cex.axis=1.1); box(col='white', lwd=2)
 abline(v=500.5, lty=2, col=8)
 text(200, 10.5, "Regime 1",  cex = 1)

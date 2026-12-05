@@ -15,16 +15,17 @@ x = c(x1,x2)
 
 
 ############################################################
-# data  and periodggram plots
+# data  and periodogram plots
 layout(matrix(c(1,2,1,3,1,4),2))
-tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE, cex.axis=1.1, cex.lab=1.3, mgpp=c(-.1,0,0))
-axis(1, seq(100,1000,by=200), cex.axis=1.1); box(col='white', lwd=2)
+par(cex=.9)
+tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE, mgpp=c(-.1,0,0))
+axis(1, seq(100,1000,by=200)); box(col='white', lwd=2)
 abline(v=500.5, lty=2, col=8)
-text(200, -4.25, "Regime 1",  cex = 1.05)
-text(800, -4.25, "Regime 2",  cex = 1.05)
-u1=mvspec(x1, xlim=c(0,.1), lwd=1.5, main='Regime 1 (1-500)', col=5, gg=TRUE, cex.axis=1.15,cex.lab=1.45,las=0 )
-u2=mvspec(x2, xlim=c(0,.1), lwd=1.5, main='Regime 2 (501-1000)', col=5, gg=TRUE , cex.axis=1.15,cex.lab=1.45,las=0 )
-u3=mvspec(x, xlim=c(0,.1), lwd=1.5, main='All', col=5, gg=TRUE, cex.axis=1.15,cex.lab=1.45,las=0  )
+text(200, -4.25, "Regime 1")
+text(800, -4.25, "Regime 2")
+u1=mvspec(x1, xlim=c(0,.1), lwd=1.5, main='Regime 1 (1-500)', col=5, gg=TRUE)
+u2=mvspec(x2, xlim=c(0,.1), lwd=1.5, main='Regime 2 (501-1000)', col=5, gg=TRUE)
+u3=mvspec(x, xlim=c(0,.1), lwd=1.5, main='All', col=5, gg=TRUE)
 
 
 ######################################
@@ -198,6 +199,10 @@ autoSpec(x)
 # autospecDP
 ####################################################################
 
+# with the defaults, i use
+#  autoSpecDP(x, n.cores=10)
+# because my processor has 12 cores
+# the number of cores makes a big diff in speed
 autoSpecDP(x)
 
 # returned breakpoints include the endpoints 
@@ -265,10 +270,10 @@ for (p in c(10, 20, 30, 40)) {
       " argmax break at t =", breakpoints(fs)$breakpoints + p, "\n")
 }
 
-p = 10  supF = 16.48  p-value = 0.777  argmax break at t = 371 
-p = 20  supF = 45.06  p-value = 0.0449  argmax break at t = 371 
-p = 30  supF = 58.66  p-value = 0.0521  argmax break at t = 379 
-p = 40  supF = 111.82  p-value = 4.87e-07  argmax break at t = 523 
+# p = 10  supF = 16.48  p-value = 0.777  argmax break at t = 371 
+# p = 20  supF = 45.06  p-value = 0.0449  argmax break at t = 371 
+# p = 30  supF = 58.66  p-value = 0.0521  argmax break at t = 379 
+# p = 40  supF = 111.82  p-value = 4.87e-07  argmax break at t = 523 
 
 
 # Look at one fit in more detail
