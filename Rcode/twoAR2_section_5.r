@@ -1,5 +1,3 @@
-library(astsa)
-
 # Function to get AR(2) coefficients from root modulus r (> 1) and argument theta (radians)
 ar2_from_polar <- function(r, theta) {
   stopifnot(r > 1, theta > 0, theta < pi)
@@ -10,7 +8,7 @@ ar2_from_polar <- function(r, theta) {
 
 # Base angle and small adjustment (in radians)
 theta1 <- pi / 4          # 45 degrees (period = 8 time steps)
-delta  <- 0.03            # small shift (~1.72 degrees); adjust this as needed
+delta  <-  pi/30  # about .1
 theta2 <- theta1 + delta
 
 # Choose moduli > 1 (closer to 1 = sharper spectral peak)
@@ -70,7 +68,7 @@ bp = breakpoints(y ~ X)     # defaults: h = 0.15, breaks = NULL
 summary(bp)                 # RSS and BIC for 0, 1, 2, ... breaks
 bp                          # the breaks chosen by BIC
 
-# note p=2
+#note p=2
 
 #          Optimal (m+1)-segment partition: 
 # 
@@ -114,7 +112,7 @@ bp                          # the breaks chosen by BIC
 
 #####################
 
-# autoSpec 3 times
+# below was run by claude
 autoSpec(x)  # finds breaks  - sometimes close  
 autoSpec(x)
 autoSpec(x)
@@ -122,9 +120,19 @@ autoSpec(x)
 #####################################################################
 ############# figure
 
+
+# Layout
+# 
+# Top: the series with the true break marked, as in Figure 1.
+# Bottom left: the two true spectra on one panel, zoomed to about 0.08 to 0.18 cycles. On the full range the shift is invisible.
+# Bottom right: the two spec.ar fits, solid, with the true spectra as thin dashed lines in matching colors, on the same zoomed axis.
+
+#pdf(file="ar2_fig.pdf", width=9, height=6)
+
 layout(matrix(c(1,2,1,3),2), heights = c(4, 3))
 # [1]
 tsplot(x, col=4, lwd=1.5, nxm=2, las=1, ylab=expression(X[~t]), gg=TRUE , cex.axis=1.1,cex.lab=1.3,mgpp=c(-.1,0,0))
+#lines(501:1000, x[501:1000], col = 2, lwd=1.5)
 axis(1, seq(100,1000,by=200), cex.axis=1.1); box(col='white', lwd=2)
 abline(v=500.5, lty=2, col=8)
 text(200, 10.5, "Regime 1",  cex = 1)
@@ -164,7 +172,7 @@ u1[[1]][1:5,]
 # [5,]     4    3.770111   12.19933
 
 u2 = spec.ic(x2, plot=FALSE)
-# > u2[[1]][1:5,]
+ u2[[1]][1:5,]
 #      ORDER         AIC        BIC
 # [1,]     0 1328.767032 1320.33782
 # [2,]     1 1027.084827 1022.87022
@@ -177,3 +185,7 @@ lines(u1[[2]][,1], u1[[2]][,2], col=4,  lwd=1.5)
 legend("topright", legend = c("Regime 1", "Regime 2"),
        col = c(4, 2), lty = c(1, 2), lwd = 1.5,
        bty = "n", cex = .8, seg.len = 1.5, inset = c(.01, .02))
+
+
+
+#dev.off()

@@ -37,7 +37,8 @@ r      <- 1.05
 theta  <- pi/4
 s      <- 501
 tapers <- c(0, .1, .2, .25, .5)
-shifts <- c(0.03, 0.06, 0.10, 0.20, 0.40)       # radians
+shifts <- c(0.03, 0.06, 0.10, 0.20, 0.40, pi/30)  # radians; pi/30 (the Section 5.1 shift) is
+                                                  # last so the other rows reproduce exactly
 
 gg <- function(x) sapply(tapers, function(tp)
   score(x, 1, taper = tp) - score(x, c(1, s), taper = tp))
